@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Thrivex Farms — Premium Farmhouse Experiences</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --forest:#1c2b1e;
+  --earth:#2d2318;
+  --sage:#4a5e3a;
+  --gold:#c4a35a;
+  --gold-light:#e8c97a;
+  --cream:#f7f3ec;
+  --warm:#ede5d4;
+  --text-mid:#7a6e5f;
+  --line:rgba(196,163,90,0.2);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--earth);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cur{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+.cur-r{position:fixed;width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.4;transition:width .4s,height .4s,opacity .4s;}
+
+/* GRAIN OVERLAY */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.6;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:24px 60px;display:flex;justify-content:space-between;align-items:center;transition:background .5s,padding .4s;}
+nav.scrolled{background:rgba(28,43,30,0.97);padding:16px 60px;backdrop-filter:blur(12px);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:400;letter-spacing:.06em;color:var(--cream);text-decoration:none;}
+.logo-text span{color:var(--gold);font-style:italic;}
+nav ul{list-style:none;display:flex;gap:36px;align-items:center;}
+nav ul a{text-decoration:none;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,243,236,.65);transition:color .3s;}
+nav ul a:hover{color:var(--gold);}
+.nav-book{padding:10px 28px;border:1px solid var(--gold);color:var(--gold)!important;transition:background .3s,color .3s!important;}
+.nav-book:hover{background:var(--gold);color:var(--earth)!important;}
+
+/* HERO */
+.hero{height:100vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;}
+.hero-slides{position:absolute;inset:0;}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.5s ease;transform:scale(1.06);transition:opacity 1.5s ease, transform 8s ease;}
+.hero-slide.active{opacity:1;transform:scale(1);}
+.hero-slide:nth-child(1){background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1800&q=85');}
+.hero-slide:nth-child(2){background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800&q=85');}
+.hero-slide:nth-child(3){background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=85');}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top, rgba(28,43,30,.92) 0%, rgba(28,43,30,.3) 50%, rgba(28,43,30,.15) 100%);}
+.hero-content{position:relative;z-index:2;padding:0 60px 80px;color:var(--cream);}
+.hero-eyebrow{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;opacity:0;animation:fadeUp .9s .4s forwards;}
+.hero h1{font-family:'Playfair Display',serif;font-weight:300;font-size:clamp(3.5rem,8vw,7.5rem);line-height:.95;letter-spacing:-.01em;opacity:0;animation:fadeUp .9s .65s forwards;}
+.hero h1 em{font-style:italic;color:var(--gold-light);}
+.hero-desc{margin-top:28px;font-size:.85rem;letter-spacing:.06em;color:rgba(247,243,236,.65);max-width:460px;line-height:1.8;opacity:0;animation:fadeUp .9s .9s forwards;}
+.hero-actions{margin-top:40px;display:flex;gap:20px;opacity:0;animation:fadeUp .9s 1.1s forwards;}
+.btn-primary{padding:16px 44px;background:var(--gold);color:var(--earth);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;font-family:'Jost',sans-serif;font-weight:400;transition:background .3s,transform .3s;display:inline-block;}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-ghost{padding:16px 44px;border:1px solid rgba(247,243,236,.4);color:var(--cream);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;font-family:'Jost',sans-serif;transition:border-color .3s,background .3s;display:inline-block;}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(196,163,90,.1);}
+.slide-dots{position:absolute;bottom:88px;right:60px;z-index:2;display:flex;flex-direction:column;gap:10px;}
+.dot{width:1px;height:28px;background:rgba(247,243,236,.3);cursor:none;transition:background .3s,height .3s;}
+.dot.active{height:48px;background:var(--gold);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+
+/* BOOKING STRIP */
+.booking-strip{background:var(--forest);padding:0 60px;position:relative;z-index:10;}
+.booking-inner{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:0;border-top:1px solid var(--line);}
+.book-field{padding:28px 32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;}
+.book-field:first-child{border-left:none;}
+.book-label{font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.book-select,.book-input{background:none;border:none;outline:none;color:var(--cream);font-family:'Jost',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.04em;width:100%;cursor:none;}
+.book-select option{background:var(--forest);color:var(--cream);}
+.book-btn{padding:0 52px;background:var(--gold);color:var(--earth);font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;font-family:'Jost',sans-serif;font-weight:500;border:none;cursor:none;transition:background .3s;}
+.book-btn:hover{background:var(--gold-light);}
+
+/* SERVICES */
+.services{padding:120px 60px;}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;}
+.section-eyebrow{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.section-title{font-family:'Playfair Display',serif;font-weight:300;font-size:clamp(2rem,4vw,3.2rem);line-height:1.15;}
+.section-title em{font-style:italic;color:var(--sage);}
+.section-note{font-size:.78rem;color:var(--text-mid);max-width:280px;text-align:right;line-height:1.8;}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+.svc-card{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:none;}
+.svc-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .7s cubic-bezier(.25,.46,.45,.94);}
+.svc-card:hover .svc-img{transform:scale(1.08);}
+.svc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,43,30,.9) 0%,rgba(28,43,30,.2) 60%,transparent 100%);transition:background .4s;}
+.svc-card:hover .svc-overlay{background:linear-gradient(to top,rgba(28,43,30,.97) 0%,rgba(28,43,30,.5) 70%,rgba(28,43,30,.15) 100%);}
+.svc-content{position:absolute;bottom:0;left:0;right:0;padding:32px 28px;color:var(--cream);}
+.svc-num{font-size:.55rem;letter-spacing:.3em;color:var(--gold);margin-bottom:12px;display:block;}
+.svc-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:300;margin-bottom:10px;}
+.svc-price{font-size:.75rem;letter-spacing:.12em;color:var(--gold-light);}
+.svc-desc{font-size:.73rem;color:rgba(247,243,236,.6);line-height:1.7;margin-top:12px;max-height:0;overflow:hidden;transition:max-height .5s ease;}
+.svc-card:hover .svc-desc{max-height:120px;}
+.svc-arrow{display:inline-flex;align-items:center;gap:8px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:16px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;}
+.svc-card:hover .svc-arrow{opacity:1;transform:translateY(0);}
+
+/* ABOUT SPLIT */
+.about-split{display:grid;grid-template-columns:1fr 1fr;min-height:80vh;}
+.about-img{position:relative;overflow:hidden;}
+.about-img-inner{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=1200&q=85') center/cover;transition:transform .8s ease;}
+.about-img:hover .about-img-inner{transform:scale(1.04);}
+.about-text{background:var(--forest);padding:100px 80px;display:flex;flex-direction:column;justify-content:center;gap:28px;}
+.about-text .section-eyebrow{color:var(--gold);}
+.about-text h2{font-family:'Playfair Display',serif;font-weight:300;font-size:clamp(2rem,3.5vw,3rem);color:var(--cream);line-height:1.2;}
+.about-text h2 em{font-style:italic;color:var(--gold-light);}
+.about-text p{font-size:.82rem;line-height:1.95;color:rgba(247,243,236,.6);}
+.about-features{display:flex;flex-direction:column;gap:20px;margin-top:12px;padding-top:32px;border-top:1px solid var(--line);}
+.feat-item{display:flex;align-items:center;gap:16px;}
+.feat-icon{width:32px;height:32px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.75rem;flex-shrink:0;}
+.feat-text{font-size:.75rem;letter-spacing:.08em;color:rgba(247,243,236,.55);}
+
+/* BOOKING SECTION */
+.booking-section{padding:120px 60px;background:var(--warm);}
+.booking-wrapper{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start;}
+.booking-info h2{font-family:'Playfair Display',serif;font-weight:300;font-size:clamp(2rem,3.5vw,3rem);line-height:1.2;margin-top:16px;}
+.booking-info h2 em{font-style:italic;color:var(--sage);}
+.booking-info p{margin-top:24px;font-size:.82rem;line-height:1.9;color:var(--text-mid);}
+.price-cards{margin-top:40px;display:flex;flex-direction:column;gap:3px;}
+.price-card{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:rgba(28,43,30,.06);border-left:2px solid transparent;transition:border-color .3s,background .3s;}
+.price-card:hover{border-left-color:var(--gold);background:rgba(196,163,90,.08);}
+.pc-name{font-size:.78rem;letter-spacing:.1em;}
+.pc-price{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--sage);}
+.pc-note{font-size:.6rem;letter-spacing:.1em;color:var(--text-mid);margin-top:2px;}
+
+/* CALENDAR FORM */
+.booking-form{background:var(--forest);padding:48px;}
+.form-title{font-family:'Playfair Display',serif;font-weight:300;font-size:1.6rem;color:var(--cream);margin-bottom:8px;}
+.form-sub{font-size:.7rem;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin-bottom:36px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.form-group{display:flex;flex-direction:column;gap:8px;}
+.form-group.full{grid-column:1/-1;}
+.form-group label{font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);}
+.form-group input,.form-group select,.form-group textarea{background:rgba(247,243,236,.07);border:1px solid rgba(196,163,90,.2);padding:14px 16px;color:var(--cream);font-family:'Jost',sans-serif;font-size:.82rem;font-weight:300;outline:none;transition:border-color .3s;cursor:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);}
+.form-group select option{background:var(--forest);}
+.form-group textarea{height:90px;resize:none;}
+input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) sepia(1) saturate(2) hue-rotate(5deg);cursor:pointer;opacity:.7;}
+/* CALENDAR WIDGET */
+.cal-wrap{grid-column:1/-1;margin-bottom:16px;}
+.cal-label{font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:block;}
+.calendar{background:rgba(247,243,236,.05);border:1px solid rgba(196,163,90,.2);padding:20px;}
+.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.cal-month{font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);font-weight:300;}
+.cal-nav{background:none;border:1px solid var(--line);color:var(--gold);width:30px;height:30px;cursor:none;font-size:.9rem;transition:background .3s;}
+.cal-nav:hover{background:rgba(196,163,90,.15);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-day-name{font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-mid);text-align:center;padding:6px 0;}
+.cal-day{text-align:center;padding:8px 4px;font-size:.78rem;color:rgba(247,243,236,.5);cursor:none;border-radius:2px;transition:background .2s,color .2s;border:1px solid transparent;}
+.cal-day.active{color:var(--cream);cursor:none;}
+.cal-day.active:hover{background:rgba(196,163,90,.15);border-color:rgba(196,163,90,.3);}
+.cal-day.selected{background:var(--gold);color:var(--earth)!important;font-weight:500;}
+.cal-day.in-range{background:rgba(196,163,90,.15);color:var(--cream);}
+.cal-day.today{border-color:var(--gold);color:var(--gold);}
+.cal-day.disabled{opacity:.25;pointer-events:none;}
+.selected-dates{display:flex;gap:12px;margin-top:12px;}
+.sel-date-box{flex:1;padding:10px 14px;background:rgba(196,163,90,.1);border:1px solid rgba(196,163,90,.3);}
+.sel-date-label{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+.sel-date-val{font-size:.82rem;color:var(--cream);margin-top:4px;}
+.wa-submit{width:100%;padding:18px;background:var(--gold);color:var(--earth);border:none;font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;font-weight:500;cursor:none;transition:background .3s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:12px;}
+.wa-submit:hover{background:var(--gold-light);}
+.wa-submit svg{width:18px;height:18px;fill:currentColor;}
+
+/* GALLERY */
+.gallery{padding:0 60px 120px;}
+.gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:300px 300px;gap:3px;}
+.g-item{overflow:hidden;position:relative;}
+.g-item:first-child{grid-row:1/3;}
+.g-img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease;display:block;}
+.g-item:hover .g-img{transform:scale(1.06);}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--forest);padding:100px 60px;text-align:center;}
+.testimonials .section-eyebrow{color:var(--gold);}
+.testimonials h2{font-family:'Playfair Display',serif;font-weight:300;font-size:clamp(1.8rem,3vw,2.8rem);color:var(--cream);margin-top:12px;margin-bottom:60px;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.testi-card{padding:40px 36px;background:rgba(247,243,236,.04);border:1px solid var(--line);text-align:left;}
+.testi-stars{color:var(--gold);font-size:.8rem;letter-spacing:.2em;margin-bottom:20px;}
+.testi-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:rgba(247,243,236,.8);line-height:1.7;margin-bottom:24px;}
+.testi-author{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-mid);}
+.testi-event{color:var(--gold);margin-left:8px;}
+
+/* CTA FOOTER */
+.cta-footer{position:relative;height:60vh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;}
+.cta-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1800&q=80') center/cover;filter:brightness(.35) saturate(.7);}
+.cta-content{position:relative;z-index:2;color:var(--cream);}
+.cta-content .section-eyebrow{color:var(--gold);margin-bottom:16px;}
+.cta-content h2{font-family:'Playfair Display',serif;font-weight:300;font-size:clamp(2rem,5vw,4.5rem);margin-bottom:40px;}
+.cta-content h2 em{font-style:italic;color:var(--gold-light);}
+
+/* FOOTER */
+footer{background:var(--earth);padding:60px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:60px;border-top:1px solid rgba(196,163,90,.12);}
+.f-brand .logo-text{font-size:1.1rem;}
+.f-desc{font-size:.75rem;color:rgba(247,243,236,.4);line-height:1.8;margin-top:16px;max-width:260px;}
+.f-title{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.f-links a{text-decoration:none;font-size:.75rem;color:rgba(247,243,236,.4);transition:color .3s;letter-spacing:.06em;}
+.f-links a:hover{color:var(--gold);}
+.f-copy{border-top:1px solid rgba(196,163,90,.1);padding:24px 60px;background:var(--earth);text-align:center;font-size:.6rem;letter-spacing:.18em;color:rgba(247,243,236,.25);text-transform:uppercase;}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  nav{padding:18px 24px;}
+  nav.scrolled{padding:14px 24px;}
+  nav ul{display:none;}
+  .hero-content{padding:0 24px 60px;}
+  .booking-inner{grid-template-columns:1fr 1fr;}
+  .book-btn{grid-column:1/-1;padding:20px;}
+  .services{padding:80px 24px;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .about-split{grid-template-columns:1fr;}
+  .about-img{height:50vw;}
+  .about-text{padding:60px 32px;}
+  .booking-section{padding:80px 24px;}
+  .booking-wrapper{grid-template-columns:1fr;}
+  .gallery{padding:0 24px 80px;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px;}
+  .g-item:first-child{grid-row:auto;}
+  .testi-grid{grid-template-columns:1fr;}
+  footer{padding:40px 24px;grid-template-columns:1fr;}
+  .f-copy{padding:20px 24px;}
+  .slide-dots{right:24px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="logo-text" href="#">The Thrivex <span>Farms</span></a>
+  <ul>
+    <li><a href="#services">Experiences</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#book" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Premium Farmhouse · Hyderabad</p>
+    <h1>Where <em>nature</em><br/>meets luxury</h1>
+    <p class="hero-desc">An exclusive farmhouse retreat crafted for celebrations, photoshoots, events, and moments that deserve to be remembered.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#book">Reserve Your Date</a>
+      <a class="btn-ghost" href="#services">Explore Experiences</a>
+    </div>
+  </div>
+  <div class="slide-dots" id="slideDots">
+    <div class="dot active" data-idx="0"></div>
+    <div class="dot" data-idx="1"></div>
+    <div class="dot" data-idx="2"></div>
+  </div>
+</section>
+
+<!-- BOOKING STRIP -->
+<div class="booking-strip">
+  <div class="booking-inner">
+    <div class="book-field">
+      <span class="book-label">Experience</span>
+      <select class="book-select" id="stripService">
+        <option value="">Select Service</option>
+        <option>Farmhouse Stay</option>
+        <option>Birthday Celebration</option>
+        <option>Private Event</option>
+        <option>Photoshoot</option>
+      </select>
+    </div>
+    <div class="book-field">
+      <span class="book-label">Check In</span>
+      <input class="book-input" type="date" id="stripCheckIn"/>
+    </div>
+    <div class="book-field">
+      <span class="book-label">Check Out</span>
+      <input class="book-input" type="date" id="stripCheckOut"/>
+    </div>
+    <div class="book-field">
+      <span class="book-label">Guests</span>
+      <select class="book-select" id="stripGuests">
+        <option>2 Guests</option>
+        <option>4 Guests</option>
+        <option>6 Guests</option>
+        <option>10+ Guests</option>
+        <option>20+ Guests</option>
+      </select>
+    </div>
+    <button class="book-btn" onclick="quickBook()">Check Availability</button>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-head reveal">
+    <div>
+      <p class="section-eyebrow">Our Experiences</p>
+      <h2 class="section-title">Curated for <em>every occasion</em></h2>
+    </div>
+    <p class="section-note">Each experience is meticulously designed to exceed every expectation.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-img" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80')"></div>
+      <div class="svc-overlay"></div>
+      <div class="svc-content">
+        <span class="svc-num">01</span>
+        <div class="svc-name">Farmhouse Stay</div>
+        <div class="svc-price">From ₹8,000 / night</div>
+        <p class="svc-desc">Escape to our sprawling farmhouse with private pools, manicured lawns, and breathtaking countryside views. Perfect for a peaceful getaway.</p>
+        <div class="svc-arrow">Enquire Now →</div>
+      </div>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.1s">
+      <div class="svc-img" style="background-image:url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&q=80')"></div>
+      <div class="svc-overlay"></div>
+      <div class="svc-content">
+        <span class="svc-num">02</span>
+        <div class="svc-name">Birthday Celebrations</div>
+        <div class="svc-price">From ₹15,000</div>
+        <p class="svc-desc">Make your birthday legendary. Exclusive decor, customized themes, private dining, and every detail handled so you can simply celebrate.</p>
+        <div class="svc-arrow">Enquire Now →</div>
+      </div>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.2s">
+      <div class="svc-img" style="background-image:url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&q=80')"></div>
+      <div class="svc-overlay"></div>
+      <div class="svc-content">
+        <span class="svc-num">03</span>
+        <div class="svc-name">Private Events</div>
+        <div class="svc-price">From ₹25,000</div>
+        <p class="svc-desc">Corporate gatherings, family functions, anniversary parties — our team transforms the farmhouse into a bespoke event venue for your vision.</p>
+        <div class="svc-arrow">Enquire Now →</div>
+      </div>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.3s">
+      <div class="svc-img" style="background-image:url('https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=800&q=80')"></div>
+      <div class="svc-overlay"></div>
+      <div class="svc-content">
+        <span class="svc-num">04</span>
+        <div class="svc-name">Photoshoots</div>
+        <div class="svc-price">From ₹5,000 / session</div>
+        <p class="svc-desc">Golden hour fields, rustic architecture, and lush greens — an editorial photographer's dream. Book a half or full-day shoot session.</p>
+        <div class="svc-arrow">Enquire Now →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SPLIT -->
+<section class="about-split" id="about">
+  <div class="about-img">
+    <div class="about-img-inner"></div>
+  </div>
+  <div class="about-text reveal">
+    <p class="section-eyebrow">Thrivex Farms Story</p>
+    <h2>A sanctuary <em>away</em> from the city</h2>
+    <p>Set on 5 acres of lush, landscaped land on the outskirts of Hyderabad, Thrivex Farms is more than a farmhouse — it is an experience crafted for those who seek something exceptional.</p>
+    <p>Every corner has been thoughtfully designed, from the sun-drenched verandahs to the fire-lit evenings under open skies. We host intimate gatherings and grand celebrations with equal warmth.</p>
+    <div class="about-features">
+      <div class="feat-item"><div class="feat-icon">✦</div><div class="feat-text">Private 5-acre property — exclusively yours</div></div>
+      <div class="feat-item"><div class="feat-icon">✦</div><div class="feat-text">Swimming pool, bonfire area & open lawns</div></div>
+      <div class="feat-item"><div class="feat-icon">✦</div><div class="feat-text">Professional event & decor coordination</div></div>
+      <div class="feat-item"><div class="feat-icon">✦</div><div class="feat-text">30 mins from Hyderabad city centre</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking-section" id="book">
+  <div class="booking-wrapper">
+    <div class="booking-info reveal">
+      <p class="section-eyebrow">Reserve Your Experience</p>
+      <h2>Book your <em>perfect day</em></h2>
+      <p>Every booking is personally confirmed via WhatsApp. Fill in your details and we will get back to you within 2 hours to confirm availability and customise your experience.</p>
+      <div class="price-cards">
+        <div class="price-card">
+          <div><div class="pc-name">Farmhouse Stay</div><div class="pc-note">Per night · up to 10 guests</div></div>
+          <div class="pc-price">₹8,000+</div>
+        </div>
+        <div class="price-card">
+          <div><div class="pc-name">Birthday Package</div><div class="pc-note">Decor + catering options</div></div>
+          <div class="pc-price">₹15,000+</div>
+        </div>
+        <div class="price-card">
+          <div><div class="pc-name">Private Events</div><div class="pc-note">Full venue + coordination</div></div>
+          <div class="pc-price">₹25,000+</div>
+        </div>
+        <div class="price-card">
+          <div><div class="pc-name">Photoshoot Session</div><div class="pc-note">Half / full day</div></div>
+          <div class="pc-price">₹5,000+</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-form reveal">
+      <div class="form-title">Make a Reservation</div>
+      <div class="form-sub">Confirm via WhatsApp in minutes</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="fname" placeholder="Full name"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX"/>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Experience</label>
+          <select id="fservice">
+            <option value="">Select...</option>
+            <option value="Farmhouse Stay">Farmhouse Stay</option>
+            <option value="Birthday Celebration">Birthday Celebration</option>
+            <option value="Private Event">Private Event</option>
+            <option value="Photoshoot">Photoshoot</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Number of Guests</label>
+          <select id="fguests">
+            <option>1–5 Guests</option>
+            <option>6–10 Guests</option>
+            <option>11–20 Guests</option>
+            <option>20+ Guests</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- CALENDAR -->
+      <div class="form-row">
+        <div class="form-group cal-wrap" style="grid-column:1/-1">
+          <span class="cal-label">Select Your Dates</span>
+          <div class="calendar">
+            <div class="cal-header">
+              <button class="cal-nav" id="calPrev">‹</button>
+              <div class="cal-month" id="calMonth"></div>
+              <button class="cal-nav" id="calNext">›</button>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+          <div class="selected-dates" id="selectedDates" style="display:none;">
+            <div class="sel-date-box"><div class="sel-date-label">Check In</div><div class="sel-date-val" id="checkInVal">—</div></div>
+            <div class="sel-date-box"><div class="sel-date-label">Check Out</div><div class="sel-date-val" id="checkOutVal">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full">
+          <label>Special Requests</label>
+          <textarea id="fnotes" placeholder="Tell us about your vision, theme, or any special requirements..."></textarea>
+        </div>
+      </div>
+
+      <button class="wa-submit" onclick="submitBooking()">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Confirm via WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-head reveal" style="margin-bottom:32px;">
+    <div>
+      <p class="section-eyebrow">Gallery</p>
+      <h2 class="section-title">A glimpse of <em>the estate</em></h2>
+    </div>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item"><img class="g-img" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80" alt="Farmhouse landscape"/></div>
+    <div class="g-item"><img class="g-img" src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=600&q=80" alt="Estate"/></div>
+    <div class="g-item"><img class="g-img" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80" alt="Event"/></div>
+    <div class="g-item"><img class="g-img" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80" alt="Birthday"/></div>
+    <div class="g-item"><img class="g-img" src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=600&q=80" alt="Photoshoot"/></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-eyebrow">Guest Stories</p>
+  <h2>What our guests say</h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"The most magical birthday I have ever had. The team decorated everything exactly as I imagined — and beyond. Absolutely stunning."</div>
+      <div class="testi-author">Priya R. <span class="testi-event">· Birthday Celebration</span></div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.12s">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"Shot our pre-wedding here and every single frame was a masterpiece. The light, the greenery — this place was made for photography."</div>
+      <div class="testi-author">Arjun & Meera <span class="testi-event">· Photoshoot</span></div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.24s">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"Our annual team retreat was seamlessly organized. The space, food, and hospitality were all five-star. Will be back every year."</div>
+      <div class="testi-author">Rahul S. <span class="testi-event">· Corporate Event</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-footer">
+  <div class="cta-bg"></div>
+  <div class="cta-content">
+    <p class="section-eyebrow">Limited Dates Available</p>
+    <h2>Your perfect day<br/><em>starts here</em></h2>
+    <a class="btn-primary" href="#book">Reserve Now</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">
+    <a class="logo-text" href="#">The Thrivex <span>Farms</span></a>
+    <p class="f-desc">A premium farmhouse experience near Hyderabad — crafted for celebrations, events, photoshoots, and unforgettable stays.</p>
+  </div>
+  <div>
+    <p class="f-title">Experiences</p>
+    <ul class="f-links">
+      <li><a href="#services">Farmhouse Stay</a></li>
+      <li><a href="#services">Birthday Celebrations</a></li>
+      <li><a href="#services">Private Events</a></li>
+      <li><a href="#services">Photoshoots</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="f-title">Contact</p>
+    <ul class="f-links">
+      <li><a href="https://wa.me/919392376559?text=Hello!%20I%27d%20like%20to%20enquire%20about%20The%20Green%20Acres.">WhatsApp Us</a></li>
+      <li><a href="tel:+919392376559">+91 93923 76559</a></li>
+      <li><a href="#book">Book a Date</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="f-copy">© 2025 Thrivex Farms · Hyderabad · All Rights Reserved &nbsp;·&nbsp; Built by <a href="https://thriveslabs.in" target="_blank" style="color:var(--gold);text-decoration:none;letter-spacing:.18em;transition:opacity .3s;" onmouseover="this.style.opacity='.6'" onmouseout="this.style.opacity='1'">Thrivex Labs</a></div>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function anim(){cur.style.left=mx+'px';cur.style.top=my+'px';rx+=(mx-rx)*.1;ry+=(my-ry)*.1;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(anim);})();
+
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>80);
+});
+
+// Hero slideshow
+let slide=0;const slides=document.querySelectorAll('.hero-slide'),dots=document.querySelectorAll('.dot');
+function nextSlide(){slides[slide].classList.remove('active');dots[slide].classList.remove('active');slide=(slide+1)%slides.length;slides[slide].classList.add('active');dots[slide].classList.add('active');}
+setInterval(nextSlide,5000);
+dots.forEach(d=>d.addEventListener('click',()=>{slides[slide].classList.remove('active');dots[slide].classList.remove('active');slide=+d.dataset.idx;slides[slide].classList.add('active');dots[slide].classList.add('active');}));
+
+// Calendar
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const days=['Su','Mo','Tu','We','Th','Fr','Sa'];
+let viewYear,viewMonth,checkIn=null,checkOut=null;
+const today=new Date();viewYear=today.getFullYear();viewMonth=today.getMonth();
+
+function renderCal(){
+  const grid=document.getElementById('calGrid');
+  document.getElementById('calMonth').textContent=months[viewMonth]+' '+viewYear;
+  grid.innerHTML='';
+  days.forEach(d=>{const el=document.createElement('div');el.className='cal-day-name';el.textContent=d;grid.appendChild(el);});
+  const first=new Date(viewYear,viewMonth,1).getDay();
+  const total=new Date(viewYear,viewMonth+1,0).getDate();
+  for(let i=0;i<first;i++){const el=document.createElement('div');el.className='cal-day';grid.appendChild(el);}
+  for(let d=1;d<=total;d++){
+    const el=document.createElement('div');
+    const thisDate=new Date(viewYear,viewMonth,d);
+    const isPast=thisDate<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    el.className='cal-day'+(isPast?' disabled':' active');
+    el.textContent=d;
+    if(!isPast){
+      const ci=checkIn,co=checkOut;
+      if(ci&&thisDate.toDateString()===ci.toDateString()) el.classList.add('selected');
+      if(co&&thisDate.toDateString()===co.toDateString()) el.classList.add('selected');
+      if(ci&&co&&thisDate>ci&&thisDate<co) el.classList.add('in-range');
+      if(thisDate.toDateString()===today.toDateString()) el.classList.add('today');
+      el.addEventListener('click',()=>pickDate(new Date(viewYear,viewMonth,d)));
+    }
+    grid.appendChild(el);
+  }
+}
+function pickDate(d){
+  if(!checkIn||checkOut){checkIn=d;checkOut=null;}
+  else if(d<=checkIn){checkIn=d;checkOut=null;}
+  else{checkOut=d;}
+  updateDates();renderCal();
+}
+function fmt(d){return d?d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Not selected';}
+function updateDates(){
+  const sd=document.getElementById('selectedDates');
+  sd.style.display='flex';
+  document.getElementById('checkInVal').textContent=fmt(checkIn);
+  document.getElementById('checkOutVal').textContent=fmt(checkOut);
+}
+document.getElementById('calPrev').addEventListener('click',()=>{viewMonth--;if(viewMonth<0){viewMonth=11;viewYear--;}renderCal();});
+document.getElementById('calNext').addEventListener('click',()=>{viewMonth++;if(viewMonth>11){viewMonth=0;viewYear++;}renderCal();});
+renderCal();
+
+// Quick book strip
+function quickBook(){
+  const svc=document.getElementById('stripService').value;
+  const ci=document.getElementById('stripCheckIn').value;
+  const co=document.getElementById('stripCheckOut').value;
+  const guests=document.getElementById('stripGuests').value;
+  let msg=`Hello! I'd like to check availability at Thrivex Farms.`;
+  if(svc) msg+=`\n\nExperience: ${svc}`;
+  if(ci) msg+=`\nCheck In: ${ci}`;
+  if(co) msg+=`\nCheck Out: ${co}`;
+  if(guests) msg+=`\nGuests: ${guests}`;
+  window.open(`https://wa.me/919392376559?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+// Form submit
+function submitBooking(){
+  const name=document.getElementById('fname').value.trim();
+  const phone=document.getElementById('fphone').value.trim();
+  const service=document.getElementById('fservice').value;
+  const guests=document.getElementById('fguests').value;
+  const notes=document.getElementById('fnotes').value.trim();
+  let msg=`Hello! I'd like to book Thrivex Farms.`;
+  if(name) msg+=`\n\n👤 Name: ${name}`;
+  if(phone) msg+=`\n📞 Phone: ${phone}`;
+  if(service) msg+=`\n✨ Experience: ${service}`;
+  if(checkIn) msg+=`\n📅 Check In: ${fmt(checkIn)}`;
+  if(checkOut) msg+=`\n📅 Check Out: ${fmt(checkOut)}`;
+  if(guests) msg+=`\n👥 Guests: ${guests}`;
+  if(notes) msg+=`\n\n📝 Notes: ${notes}`;
+  msg+=`\n\nPlease confirm availability. Thank you!`;
+  window.open(`https://wa.me/919392376559?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
